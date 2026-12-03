@@ -1,31 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { MessageCircle, Moon, Sun } from 'lucide-react'
 import { categories, itemIndex, profile } from './content/portfolio.js'
 import { navigate, useRoute } from './lib/router.js'
 import { localSearch, parseAnswer, streamAnswer } from './lib/answers.js'
 import { FrontPage, SectionPage } from './components/Pages.jsx'
 import ChatDock from './components/ChatDock.jsx'
 
-function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('theme') } catch { return null }
-  })
-  useEffect(() => {
-    if (theme) document.documentElement.dataset.theme = theme
-    else delete document.documentElement.dataset.theme
-  }, [theme])
-  const isDark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-  const toggle = () => {
-    const next = isDark ? 'light' : 'dark'
-    setTheme(next)
-    try { localStorage.setItem('theme', next) } catch { /* storage unavailable */ }
-  }
-  return { isDark, toggle }
+const NAV = [['impact', 'Impact'], ['work', 'Work'], ['skills', 'Skills'], ['path', 'Path'], ['writing', 'Writing'], ['contact', 'Contact']]
+
+// Front-page anchors live alongside hash routes, so scroll to them by hand.
+function goAnchor(e, id) {
+  e.preventDefault()
+  const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (window.location.hash.replace(/^#\/?/, '')) { navigate(''); setTimeout(scroll, 60) } else scroll()
 }
 
 export default function App() {
   const route = useRoute()
-  const { isDark, toggle } = useTheme()
   const [chatOpen, setChatOpen] = useState(false)
   const [messages, setMessages] = useState([])
   const [busy, setBusy] = useState(false)
@@ -38,6 +28,10 @@ export default function App() {
   useEffect(() => {
     document.title = category ? `${category.navTitle} · ${profile.name}` : `${profile.name} · ${profile.role}`
   }, [category])
+
+  useEffect(() => {
+    document.body.classList.toggle('ask-open', chatOpen)
+  }, [chatOpen])
 
   const cite = useCallback((id) => {
     const it = itemIndex.get(id)
@@ -71,40 +65,46 @@ export default function App() {
     }
   }, [busy, messages, cite])
 
+  const openJd = useCallback(() => {
+    setChatOpen(true)
+    setTimeout(() => {
+      const el = document.getElementById('ask-dock')
+      if (el) { el.placeholder = 'Paste the job description here…'; el.focus() }
+    }, 60)
+  }, [])
+
   const reset = () => { abortRef.current?.abort(); setMessages([]); setBusy(false) }
-  const close = () => { abortRef.current?.abort(); setBusy(false); setChatOpen(false) }
+  const close = useCallback(() => { abortRef.current?.abort(); setBusy(false); setChatOpen(false) }, [])
+  const open = useCallback(() => setChatOpen(true), [])
 
   return (
-    <div className={chatOpen ? 'chat-open' : ''}>
-      <a className="sr-only skip" href="#/" onClick={(e) => { e.preventDefault(); document.getElementById('content')?.focus() }}>Skip to content</a>
-      <header className="masthead">
-        <div className="container">
-          <a className="wordmark" href="#/">Som Chakravarty<span>.</span></a>
-          <nav className="mast-nav" aria-label="Sections">
-            {categories.map((c) => <a key={c.id} href={`#/${c.id}`} aria-current={c.id === route.category ? 'page' : undefined}>{c.navTitle}</a>)}
+    <>
+      <a className="sr-only skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById('content')?.focus() }}>Skip to content</a>
+      <header className="top">
+        <div className="wrap">
+          <a className="mark" href="#/" aria-label={`${profile.name}, home`}>SOM<b>/</b>C.</a>
+          <nav className="links" aria-label="Sections">
+            {NAV.map(([id, label]) => <a key={id} href={`#${id}`} onClick={(e) => goAnchor(e, id)}>{label}<b>.</b></a>)}
           </nav>
-          <div className="mast-actions">
-            <button className="icon-btn" onClick={toggle} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>{isDark ? <Sun size={16} /> : <Moon size={16} />}</button>
-            {!chatOpen && <button className="btn btn-primary" onClick={() => setChatOpen(true)}><MessageCircle size={16} aria-hidden="true" />Ask Som</button>}
-          </div>
+          {profile.resume
+            ? <a className="btn btn-ink" href={profile.resume} download>Résumé</a>
+            : <a className="btn btn-ink" href="#contact" onClick={(e) => goAnchor(e, 'contact')}>Get in touch</a>}
         </div>
       </header>
 
-      {chatOpen && (
-        <ChatDock messages={messages} busy={busy} onAsk={ask} onCite={cite} onClose={close} onReset={reset} activeItem={route.item} />
-      )}
+      <ChatDock open={chatOpen} onOpen={open} messages={messages} busy={busy} onAsk={ask} onJd={openJd} onCite={cite} onClose={close} onReset={reset} activeItem={route.item} />
 
-      <main id="content" className="main" tabIndex={-1} style={{ outline: 'none' }}>
-        {category ? <SectionPage c={category} route={route} citations={citations} /> : <FrontPage onAsk={ask} />}
-        <footer className="site-foot">
-          <div className="container">
-            <span>© {new Date().getFullYear()} {profile.name}</span>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            <span style={{ marginLeft: 'auto' }}>{profile.location}</span>
-          </div>
-        </footer>
+      <main id="content" tabIndex={-1}>
+        {category ? <SectionPage c={category} route={route} citations={citations} /> : <FrontPage onAsk={ask} onJd={openJd} />}
       </main>
-    </div>
+      <footer className="foot">
+        <div className="wrap">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <span className="loc">{profile.location}</span>
+        </div>
+      </footer>
+    </>
   )
 }

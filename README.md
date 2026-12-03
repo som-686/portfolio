@@ -2,8 +2,8 @@
 
 Personal portfolio for [Som Chakravarty](https://www.linkedin.com/in/somchakravarty/). Two ways in:
 
-1. **Explore**: a front page of editorial "stories", one per section (Accomplishments, Case Studies, Thought Leadership, Education, Interests, Work With Me). Each opens into a full section page.
-2. **Ask Som**: an AI search bar. Answers stream into a chat dock, cite their sources, and the page navigates to and highlights the cited content.
+1. **Explore**: a single front page built for hiring managers (About, Impact, six section "stories", a featured case study, Skills with proof, The Path, Testimonials, Writing, Contact). Each story opens into a full section page.
+2. **Ask Som**: an AI search bar and a floating "island" chat. Answers stream in, cite their sources, and the page navigates to and highlights the cited content. Visitors can also paste a job description to get a fit summary with evidence and one honest gap.
 
 ## How it fits together
 
@@ -18,7 +18,9 @@ To add or edit content, change `portfolio.js` only. A new section is a new entry
 
 Vite · React 19 · Tailwind v4 (tokens and styles in `src/index.css`) · lucide-react · Vercel Functions · Ollama Cloud.
 
-Design: Ink (`#1B2A4A`) for interaction, Terracotta (`#C5705D`) for attention; Fraunces for display, Inter for text; light and dark themes, WCAG AA text contrast.
+Design: white dotted-paper background; Ink (`#1B2A4A`) for interaction, Terracotta (`#C5705D`) for attention; Inter Tight for display, Instrument Serif italic for accents, Inter for text; WCAG AA text contrast.
+
+Sections with `hidden: true` in `portfolio.js` (Testimonials, Contact) are routable and citable by the AI but are not shown as stories. Front-page Impact, Featured case and Path data live in the `impact`, `featuredCase` and `path` exports. Set `profile.resume` to a public PDF path to turn on the résumé download.
 
 ## Development
 

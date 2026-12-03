@@ -59,7 +59,7 @@ function Study() {
 }
 
 function Compass() {
-  // A compass rose over a map grid: direction, engagement, fractional leadership.
+  // A compass rose over a map grid: direction and judgement (the Skills section).
   return (
     <>
       <rect width="600" height="400" fill={bg} />
@@ -74,7 +74,7 @@ function Compass() {
       <path d="M300 112 L318 200 L282 200 Z" fill={a1} />
       <path d="M212 200 L300 186 L388 200 L300 214 Z" fill="none" stroke={ink} strokeWidth="1.2" opacity=".6" />
       <circle cx="300" cy="200" r="7" fill={a2} />
-      <text x="300" y="80" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="20" fill={ink}>N</text>
+      <text x="300" y="80" textAnchor="middle" fontFamily="Inter Tight, sans-serif" fontSize="20" fill={ink}>N</text>
       <path d="M540 70 l-14 2 m14 -2 l-4 13" stroke={a2} strokeWidth="2" strokeLinecap="round" />
     </>
   )

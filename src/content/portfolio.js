@@ -4,12 +4,15 @@
 
 export const profile = {
   name: 'Som Chakravarty',
-  role: 'Product leader · AI builder',
+  role: 'Senior Product Leader',
   location: 'Bengaluru, India',
   headline: 'Eighteen years of product and design leadership, now building production AI.',
   intro:
     'I scaled a $100M+ ARR platform at Planview, led a product organisation of 50+, and since 2025 have been designing and shipping agentic AI systems for enterprise clients. Trained in human-computer interaction at Carnegie Mellon.',
-  availability: 'Open to fractional product leadership and AI advisory',
+  availability: 'Open to Director, Senior Director and VP of Product roles',
+  targetRoles: 'Director, Senior Director or VP of Product',
+  // Set to a public PDF path (e.g. '/som-chakravarty-resume.pdf') once a version without a phone number exists.
+  resume: null,
   email: 'somnath686@gmail.com',
   linkedin: 'https://www.linkedin.com/in/somchakravarty/',
   headshot: '/headshot.jpg',
@@ -20,10 +23,11 @@ export const categories = [
     id: 'accomplishments',
     kicker: 'Career',
     title: 'From design systems to a $100M platform, then into agentic AI',
-    navTitle: 'Accomplishments',
+    navTitle: 'Experience',
     dek: 'A decade at Planview rising from Principal Designer to Director of Product, followed by production AI systems for enterprise clients.',
     art: 'growth',
     stat: { value: '$100M+', label: 'ARR platform owned' },
+    storyLabel: 'Experience',
     items: [
       {
         id: 'agentic-legal-system',
@@ -149,12 +153,12 @@ export const categories = [
   {
     id: 'case-studies',
     kicker: 'Case studies',
-    title: 'Building it, running it, and knowing when to stop',
+    title: 'Built in six weeks, stopped on evidence',
     navTitle: 'Case Studies',
     dek: 'A 10-agent AI team in daily production, a SaaS product shipped in six weeks and deliberately shut down, and the products around them.',
     image: '/cognx-morning-brief.png',
     imageAlt: 'CognX morning brief inside Slack',
-    stat: { value: '10', label: 'AI agents in production' },
+    stat: { value: '6 wks', label: 'idea to launched SaaS' },
     items: [
       {
         id: 'ai-team',
@@ -175,12 +179,11 @@ export const categories = [
         title: 'CognX: zero to production in six weeks, then a deliberate stop',
         period: '2025 – 2026',
         image: '/cognx-morning-brief.png',
-        summary: 'An AI chief of staff living inside Slack. Built solo with an AI dev team, 693 tests, then shut down because platform AI owns the data and distribution.',
+        summary: 'An AI chief of staff living inside Slack. Built solo with a 10-agent AI dev team in six weeks, then shut down after PMF validation showed platform AI owns the data and distribution.',
         points: [
           'Weeks 1–2: OAuth, Slack integration, RAG pipeline.',
-          'Weeks 3–4: graph-augmented RAG, work item materialisation, billing (275 tests).',
-          'Week 5: eight features in one overnight sprint, 488+ tests, zero regressions.',
-          'Week 6: "Iron Dome" quality system, 66 end-to-end tests and 36 DeepEval evaluations; 693 tests in total.',
+          'Weeks 3–4: graph-augmented RAG, work item materialisation, self-serve onboarding and billing.',
+          'Weeks 5–6: contextual Q&A and morning briefs, with AI evaluations as the quality gate before launch.',
           'Why it stopped: speed is no longer a moat; platform AI owns both data and distribution. Strategic clarity over sunk cost.',
         ],
         tags: ['Next.js', 'Supabase', 'RAG', 'Slack API'],
@@ -199,6 +202,23 @@ export const categories = [
         summary: 'A strategic teardown of the $5B inventory management market and a concept where AI handles 80% of decisions autonomously, with conversation instead of navigation.',
         tags: ['Strategy', 'AI-first UX'],
       },
+    ],
+  },
+  {
+    id: 'skills',
+    kicker: 'How I lead',
+    title: 'Six core skills, each with proof',
+    navTitle: 'Skills',
+    dek: 'Strategy, execution, leadership, user empathy, AI delivery and judgement, each tied to evidence rather than adjectives.',
+    art: 'compass',
+    stat: { value: '6', label: 'skills with evidence' },
+    items: [
+      { id: 'skill-strategy', title: 'Strategy', icon: 'target', summary: 'Owned portfolio and platform strategy for Planview’s flagship PPM platform, a $100M+ ARR business.', proof: 'planview-director' },
+      { id: 'skill-execution', title: 'Execution', icon: 'trending', summary: 'Migrated a $47M ARR customer base to the modernised platform, and delivered APAC’s first enterprise PPM implementation (+$1.8M ARR).', proof: 'planview-pm' },
+      { id: 'skill-leadership', title: 'Leadership', icon: 'users', summary: 'Head of Product for Planview’s India GCC, leading 50+ product managers, designers and engineers.', proof: 'planview-director' },
+      { id: 'skill-empathy', title: 'User empathy', icon: 'heart', summary: 'CMU-trained in human-computer interaction; lifted user activation from 20% to 60%+ through redesigned onboarding.', proof: 'planview-uxd-manager' },
+      { id: 'skill-ai', title: 'AI delivery', icon: 'sparkles', summary: 'Built an agentic legal system that cut patent filing time from 4–6 months to 6 weeks, and runs a 10-agent AI team in daily production.', proof: 'agentic-legal-system' },
+      { id: 'skill-judgement', title: 'Judgement', icon: 'scale', summary: 'Shut down CognX after structured product-market-fit validation: evidence over attachment, strategy over sunk cost.', proof: 'cognx' },
     ],
   },
   {
@@ -346,43 +366,59 @@ export const categories = [
     ],
   },
   {
-    id: 'work-with-me',
-    kicker: 'Work with me',
-    title: 'Senior product leadership, without the full-time hire',
-    navTitle: 'Work With Me',
-    dek: 'Fractional product leadership, agentic AI systems, AI-assisted app builds and UX audits for B2B teams.',
-    art: 'compass',
-    stat: { value: '4', label: 'ways to engage' },
+    id: 'testimonials',
+    kicker: 'Testimonials',
+    title: 'In their words',
+    navTitle: 'Testimonials',
+    dek: 'Selected LinkedIn recommendations from people who managed or worked alongside Som.',
+    hidden: true,
     items: [
       {
-        id: 'fractional-product',
-        title: 'Fractional product leadership',
-        summary: 'For teams that need senior leadership without a full-time hire: 2–3 days a week setting strategy, running planning, mentoring PMs and aligning stakeholders, then stepping back once the team has the muscle memory.',
+        id: 'rec-olle-dahlstrom',
+        title: 'Olle Dahlström',
+        org: 'Engineering leader, ex-GVP Product Development, Planview',
+        role: 'Managed Som directly',
+        period: '2013',
+        quote: 'Somnath is a force of nature! He is extremely fast to “get things”, he finds easy solutions to complex problems, he argues for his designs but is the first to accept a better one.',
       },
       {
-        id: 'agentic-systems',
-        title: 'Agentic AI systems',
-        summary: 'Design, build and operationalise production agentic systems in three phases.',
-        points: [
-          'Discovery & architecture: process mapping, infrastructure choice, agent team design, ROI for the top 3 use cases.',
-          'Build & deploy: infrastructure, agent configuration, 2–3 live end-to-end workflows, integration with your stack.',
-          'Optimise & train: hands-on team training, refinement, cost optimisation, playbooks for self-sufficiency.',
-        ],
+        id: 'rec-lisa-loof',
+        title: 'Lisa Lööf',
+        org: 'UX Research',
+        role: 'Worked with Som on the same team',
+        period: '2018',
+        quote: '…Som is the perfect companion with his ability to make fuzzy ideas tangible and sharp. Adding to that his positive, solution oriented attitude and his straightforwardness makes it a pleasure working together with him.',
       },
       {
-        id: 'app-development',
-        title: 'App development, human + AI',
-        summary: 'End-to-end product builds that use AI at every stage: full-stack web apps, LLM features, rapid MVPs, API design and deployment.',
+        id: 'rec-vikram-rao',
+        title: 'Dr. Vikram Rao',
+        org: 'Strategic UX Advisor',
+        role: 'Managed Som directly at RSA',
+        period: '2013',
+        quote: 'Somnath was also able to step up based on the need of the hour and take on senior level responsibilities with ease. Somnath’s excellent communication and collaboration skills also allowed him to excel in his work and build good relationships with product and cross functional team members.',
       },
       {
-        id: 'ux-audits',
-        title: 'UX audits and design strategy',
-        summary: 'Heuristic reviews, usability testing, information architecture, design system and accessibility audits, grounded in nine years of design practice and CMU training.',
+        id: 'rec-sean-van-tyne',
+        title: 'Sean Van Tyne',
+        org: 'Product Design & CX Executive, best-selling author',
+        role: 'Managed Som directly at FICO',
+        period: '2012',
+        quote: 'Somnath also knows how to balance business needs with user goals and technology constraints when designing a solution.',
       },
+    ],
+  },
+  {
+    id: 'contact',
+    kicker: 'Contact',
+    title: 'Let’s talk',
+    navTitle: 'Contact',
+    dek: 'Hiring a Director, Senior Director or VP of Product? Som would love to hear about the role and the team.',
+    hidden: true,
+    items: [
       {
         id: 'contact',
         title: 'Get in touch',
-        summary: 'Email somnath686@gmail.com or connect on LinkedIn. Based in Bengaluru, working with teams globally.',
+        summary: 'Som is open to full-time Director, Senior Director and VP of Product roles. Email somnath686@gmail.com or connect on LinkedIn. Based in Bengaluru.',
         links: [
           { label: 'Email', href: 'mailto:somnath686@gmail.com' },
           { label: 'LinkedIn', href: 'https://www.linkedin.com/in/somchakravarty/' },
@@ -397,19 +433,62 @@ export const itemIndex = new Map()
 for (const c of categories) for (const it of c.items) itemIndex.set(it.id, { ...it, categoryId: c.id, categoryTitle: c.navTitle })
 
 export const starterQuestions = [
-  'What has Som built with AI?',
   'What did he achieve at Planview?',
+  'Has he shipped AI in production?',
   'Where did he study?',
-  'How can I work with him?',
+]
+export const jdPrompt = 'Hiring? Paste a job description'
+
+// Front-page "Impact" cards. before/after drive the bars; id links to the source item.
+export const impact = [
+  { id: 'planview-director', label: 'Platform owned', value: '$100M', unit: '+', context: 'ARR on Planview’s flagship PPM platform, plus $47M ARR migrated and $1.8M new ARR from APAC’s first enterprise deal.', where: 'Director of Product · Product Manager', lead: true },
+  { id: 'planview-senior-pm', label: 'Customer renewal rate', value: '92', unit: '%+', before: { v: 81, t: '81%' }, after: { v: 92, t: '92%+' }, context: 'Structured engagement and enablement programmes.', where: 'Senior Product Manager · Planview' },
+  { id: 'planview-uxd-manager', label: 'User activation', value: '3', unit: '×', before: { v: 20, t: '20%' }, after: { v: 60, t: '60%+' }, context: 'Redesigned onboarding flows.', where: 'UXD Manager · Planview' },
+  { id: 'agentic-legal-system', label: 'Patent filing cycle time', value: '6', unit: ' wks', before: { v: 100, t: '4–6 mo' }, after: { v: 23, t: '6 wks' }, context: 'Agentic AI system for a law firm; legal staffing halved.', where: 'Founder · SC Consulting' },
+]
+
+// Featured case study, in the frame: context → problem → approach → decision.
+export const featuredCase = {
+  id: 'cognx',
+  label: 'CognX.ai · 2025–2026',
+  title: 'Zero to production in six weeks, then a deliberate stop',
+  meta: [
+    ['Role', 'Founder: research, UX, architecture'],
+    ['Team', 'Solo, with a 10-agent AI dev team'],
+    ['Skills', 'Strategy · Execution · Judgement'],
+    ['Stack', 'Next.js, Supabase, RAG, Slack'],
+  ],
+  steps: [
+    ['Context', 'AI chief of staff', 'Engineering leads drown in Slack. CognX would brief them every morning, inside Slack.'],
+    ['Problem', 'Speed vs. moat', 'Could a solo founder with AI ship a production-grade, trustworthy product fast enough to matter?'],
+    ['Approach', 'Ship, then test hard', 'Graph-augmented RAG, Slack-native briefs, self-serve onboarding and billing, with AI evaluations as the quality gate.'],
+    ['Decision', 'Stop on evidence', 'PMF validation showed platform AI owns the data and distribution. Sunset over sunk cost.'],
+  ],
+  artifacts: [
+    ['/cognx-morning-brief.png', 'Morning brief in Slack'],
+    ['/cognx-contextual-qa.png', 'Contextual Q&A'],
+    ['/cognx-onboarding.png', 'Self-serve onboarding'],
+  ],
+  outcomes: [['6 wks', 'idea to launched SaaS'], ['10', 'AI agents on the dev team'], ['1', 'clear call: stop on evidence']],
+}
+
+// "The path" rows on the front page.
+export const path = [
+  { id: 'agentic-legal-system', org: 'SC Consulting', role: 'Founder & Principal', what: 'Agentic AI for a law firm: 4–6 months → 6 weeks. Founded CognX. AI training incl. ISB.', years: '2025 – now', now: true },
+  { id: 'planview-director', org: 'Planview', role: 'Director of Product', what: '$100M+ ARR platform strategy; Head of Product India GCC, 50+ people.', years: '2024 – 2025' },
+  { id: 'planview-senior-pm', org: 'Planview', role: 'Senior Product Manager', what: 'Renewals 81% → 92%+; AI/ML behind the Gartner MQ Leader placement.', years: '2021 – 2024' },
+  { id: 'planview-pm', org: 'Planview', role: 'Product Manager', what: 'Migrated $47M ARR; consolidated legacy products.', years: '2016 – 2021' },
+  { id: 'planview-uxd-manager', org: 'Planview', role: 'Principal Designer → UXD Manager', what: 'Unified design system; activation 20% → 60%+.', years: '2015 – 2016' },
+  { id: 'earlier-rsa', org: 'Earlier', role: 'Projectplace · RSA · FICO · Cognizant', what: 'Product design and UX across collaboration, security, finance and healthcare.', years: '2007 – 2013' },
 ]
 
 // Plain-text corpus for the AI prompt, one block per item, tagged with its id.
 export function toCorpus() {
-  const lines = [`PROFILE: ${profile.name}, ${profile.role}, ${profile.location}. ${profile.intro} Contact: ${profile.email}, ${profile.linkedin}.`]
+  const lines = [`PROFILE: ${profile.name}, ${profile.role}, ${profile.location}. ${profile.intro} ${profile.availability} (full-time). Contact: ${profile.email}, ${profile.linkedin}.`]
   for (const c of categories) {
     lines.push(`\n## ${c.navTitle}`)
     for (const it of c.items) {
-      const parts = [it.title, it.org, it.role, it.period, it.type, it.summary, ...(it.points || [])].filter(Boolean)
+      const parts = [it.title, it.org, it.role, it.period, it.type, it.summary, it.quote && `Recommendation: "${it.quote}"`, ...(it.points || [])].filter(Boolean)
       lines.push(`[${it.id}] ${parts.join(' | ')}`)
     }
   }
