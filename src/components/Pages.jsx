@@ -101,6 +101,17 @@ export function FrontPage({ onAsk, onJd }) {
         </div>
       </section>
 
+      {/* Path */}
+      <SectionHead id="path" label="Experience" title="The" accent="path.">Eighteen years in one scan.</SectionHead>
+      <section className="path">
+        {path.map((r) => (
+          <a key={r.role} className="row" href={itemHref(r.id)}>
+            <span className="org">{r.org}</span><span className="prole">{r.role}</span><span className="what">{r.what}</span>
+            <span className={`yr ${r.now ? 'now' : ''}`}>{r.years}</span>
+          </a>
+        ))}
+      </section>
+
       {/* Impact */}
       <SectionHead id="impact" label="Impact" title="Results," accent="measured.">Before and after, from roles I owned. Each card links to the full story.</SectionHead>
       <section className="impact">
@@ -173,17 +184,6 @@ export function FrontPage({ onAsk, onJd }) {
             </div>
           )
         })}
-      </section>
-
-      {/* Path */}
-      <SectionHead id="path" label="Experience" title="The" accent="path.">Eighteen years in one scan.</SectionHead>
-      <section className="path">
-        {path.map((r) => (
-          <a key={r.role} className="row" href={itemHref(r.id)}>
-            <span className="org">{r.org}</span><span className="prole">{r.role}</span><span className="what">{r.what}</span>
-            <span className={`yr ${r.now ? 'now' : ''}`}>{r.years}</span>
-          </a>
-        ))}
       </section>
 
       {/* Testimonials */}

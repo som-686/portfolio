@@ -5,7 +5,7 @@ import { localSearch, parseAnswer, streamAnswer } from './lib/answers.js'
 import { FrontPage, SectionPage } from './components/Pages.jsx'
 import ChatDock from './components/ChatDock.jsx'
 
-const NAV = [['impact', 'Impact'], ['work', 'Work'], ['skills', 'Skills'], ['path', 'Path'], ['writing', 'Writing'], ['contact', 'Contact']]
+const NAV = [['path', 'Path'], ['impact', 'Impact'], ['work', 'Work'], ['skills', 'Skills'], ['writing', 'Writing'], ['contact', 'Contact']]
 
 // Front-page anchors live alongside hash routes, so scroll to them by hand.
 function goAnchor(e, id) {

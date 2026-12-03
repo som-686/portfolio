@@ -2,7 +2,7 @@
 
 Personal portfolio for [Som Chakravarty](https://www.linkedin.com/in/somchakravarty/). Two ways in:
 
-1. **Explore**: a single front page built for hiring managers (About, Impact, six section "stories", a featured case study, Skills with proof, The Path, Testimonials, Writing, Contact). Each story opens into a full section page.
+1. **Explore**: a single front page built for hiring managers (About, The Path, Impact, six section "stories", a featured case study, Skills with proof, Testimonials, Writing, Contact). Each story opens into a full section page.
 2. **Ask Som**: an AI search bar and a floating "island" chat. Answers stream in, cite their sources, and the page navigates to and highlights the cited content. Visitors can also paste a job description to get a fit summary with evidence and one honest gap.
 
 ## How it fits together
