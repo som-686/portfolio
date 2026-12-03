@@ -1,12 +1,24 @@
-# Som Chakravarty — Portfolio
+# Som Chakravarty · Portfolio
 
-Personal portfolio site for [Som Chakravarty](https://www.linkedin.com/in/somchakravarty/) — Product Leader, UX Designer, AI Builder.
+Personal portfolio for [Som Chakravarty](https://www.linkedin.com/in/somchakravarty/). Two ways in:
+
+1. **Explore**: a front page of editorial "stories", one per section (Accomplishments, Case Studies, Thought Leadership, Education, Interests, Work With Me). Each opens into a full section page.
+2. **Ask Som**: an AI search bar. Answers stream into a chat dock, cite their sources, and the page navigates to and highlights the cited content.
+
+## How it fits together
+
+- `src/content/portfolio.js` is the **single source of truth**. The UI renders it and the AI reads it. Every item has a stable `id`.
+- `api/ask.js` sends the whole content file to the model with strict grounding rules. The model answers in plain text with inline `[item-id]` citations.
+- The browser parses those markers (`src/lib/answers.js`), drops any id that doesn't exist, and navigates to `#/<section>/<item>`.
+- If the AI is unreachable or rate-limited, a local keyword search still points visitors to the most relevant items.
+
+To add or edit content, change `portfolio.js` only. A new section is a new entry in `categories`; give it an `image` (in `public/`) or an `art` illustration (`growth`, `study`, `compass`).
 
 ## Stack
 
-- **Vite** + **React** — fast builds, modern DX
-- **Tailwind CSS v4** — utility-first styling via `@tailwindcss/vite`
-- **Vercel** — deploy-ready
+Vite · React 19 · Tailwind v4 (tokens and styles in `src/index.css`) · lucide-react · Vercel Functions · Ollama Cloud.
+
+Design: Ink (`#1B2A4A`) for interaction, Terracotta (`#C5705D`) for attention; Fraunces for display, Inter for text; light and dark themes, WCAG AA text contrast.
 
 ## Development
 
@@ -15,45 +27,18 @@ npm install
 npm run dev
 ```
 
-## Build
+`npm run dev` also serves `/api/ask` through a Vite middleware, so no Vercel CLI is needed. Set the environment variables below in your shell or a `.env.local` file first.
 
-```bash
-npm run build
-```
+## Environment variables
 
-Output goes to `dist/`.
+| Name | Required | Default |
+|---|---|---|
+| `OLLAMA_API_KEY` | yes | none |
+| `OLLAMA_MODEL` | no | `deepseek-v4.1-flash` |
+| `OLLAMA_BASE_URL` | no | `https://ollama.com` |
+
+In Vercel: Project → Settings → Environment Variables. Never commit the key.
 
 ## Deploy
 
-Push to GitHub and connect to Vercel. Zero-config deployment — Vite is auto-detected.
-
-Or deploy manually:
-
-```bash
-npx vercel
-```
-
-## Sections
-
-1. **Hero** — Name, tagline, photo, CTAs
-2. **About** — Career arc: UX → Product → AI
-3. **What I Do** — Fractional leadership, app dev, UX audits
-4. **Case Study** — Mission Control showcase
-5. **Writing** — LinkedIn articles
-6. **Contact** — Email + LinkedIn
-7. **Footer** — Minimal
-
-## Customization
-
-- **Photo:** Replace the placeholder in the Hero section with an actual image
-- **Email:** Update `somnath686@gmail.com` in Contact and Footer
-- **Articles:** Update links in `Writing.jsx` with actual LinkedIn article URLs
-- **Colors:** Modify theme tokens in `src/index.css` under `@theme`
-
-## Design
-
-Scandinavian minimal aesthetic. Typography-driven. Dark hero, light body. One accent color (`#c5705d` — a warm terracotta).
-
----
-
-Built with care and a little AI.
+Push to GitHub and import the repo in Vercel. Vite and the `api/` folder are detected automatically.
