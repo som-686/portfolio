@@ -235,6 +235,7 @@ export const categories = [
         id: 'tripartite-whitepaper',
         title: 'The Tripartite Architecture of Product Value',
         type: 'Whitepaper',
+        period: 'Early 2026',
         image: '/whitepaper-cover.png',
         summary: 'An analysis of the three drivers of product value: actual (utility and reliability), perceived (brand, UX, emotion) and relative (competitive position).',
         links: [{ label: 'Download PDF', href: '/tripartite-whitepaper.pdf' }],

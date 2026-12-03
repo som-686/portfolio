@@ -203,7 +203,7 @@ export function FrontPage({ onAsk, onJd }) {
       <section className="two">
         <div className="panelc"><h3>Writing</h3>
           {writing.map((w) => (
-            <a key={w.id} className="read" href={itemHref(w.id)}><span className="d">{w.period || '2024'}</span><h4>{w.title}</h4><span className="t">{w.type === 'Whitepaper' ? 'Whitepaper' : w.tags?.[0]}</span></a>
+            <a key={w.id} className="read" href={itemHref(w.id)}><span className="d">{w.period}</span><h4>{w.title}</h4><span className="t">{w.type === 'Whitepaper' ? 'Whitepaper' : w.tags?.[0]}</span></a>
           ))}
           <a className="read all" href={href('thought-leadership')}><span className="d" /><h4>All writing</h4><span className="t"><ArrowRight size={13} /></span></a>
         </div>
