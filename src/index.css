@@ -86,6 +86,11 @@ button.island:hover { transform: translateX(-50%) translateY(-2px); }
 .ibtn { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 10px; background: transparent; color: #8189A0; }
 .ibtn:hover { background: rgba(255, 255, 255, .08); color: #fff; }
 .log { flex: 1; overflow: auto; padding: 4px 18px 12px; display: flex; flex-direction: column; gap: 16px; }
+.log > * { flex-shrink: 0; }
+.log { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+.log::-webkit-scrollbar { width: 8px; }
+.log::-webkit-scrollbar-track { background: transparent; }
+.log::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .2); border-radius: 8px; }
 .hint { font-size: 13px; color: #8F97AD; margin: 0; }
 .sugs { display: grid; gap: 8px; }
 .sug { border: 1px solid rgba(255, 255, 255, .12); background: transparent; border-radius: 12px; padding: 10px 12px; text-align: left; font-size: 13.5px; color: #D9DDE7; }
