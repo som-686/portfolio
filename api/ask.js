@@ -1,10 +1,13 @@
 // POST /api/ask  →  streams a plain-text answer with inline [item-id] citations.
 // Runs as a Vercel Function in production and through a Vite middleware in dev.
-// Env: OLLAMA_API_KEY (required in production), OLLAMA_BASE_URL, OLLAMA_MODEL.
+// Providers: OpenAI (default when OPENAI_API_KEY is set) or Ollama Cloud (fallback).
+// Env: AI_PROVIDER (openai | ollama), OPENAI_API_KEY, OPENAI_MODEL, OPENAI_BASE_URL,
+//      OPENAI_REASONING_EFFORT, OLLAMA_API_KEY, OLLAMA_MODEL, OLLAMA_BASE_URL.
 import { toCorpus, profile } from '../src/content/portfolio.js'
 
-const BASE = process.env.OLLAMA_BASE_URL || 'https://ollama.com'
-const MODEL = process.env.OLLAMA_MODEL || 'deepseek-v4.1-flash'
+const env = process.env
+const PROVIDER = env.AI_PROVIDER || (env.OPENAI_API_KEY ? 'openai' : 'ollama')
+const MAX_OUTPUT = 360
 const MAX_QUESTION = 3000 // long enough for a pasted job description
 const MAX_TURNS = 6
 const RATE = { windowMs: 60_000, max: 12 }
@@ -52,21 +55,13 @@ export async function POST(request) {
   if (!last || last.role !== 'user' || !last.content.trim()) return json(400, { error: 'Ask a question' })
   if (last.content.length > MAX_QUESTION) return json(400, { error: 'Question is too long' })
 
-  const headers = { 'content-type': 'application/json' }
-  if (process.env.OLLAMA_API_KEY) headers.authorization = `Bearer ${process.env.OLLAMA_API_KEY}`
-
   let upstream
+  const p = PROVIDERS[PROVIDER] || PROVIDERS.ollama
   try {
-    upstream = await fetch(`${BASE}/api/chat`, {
+    upstream = await fetch(p.url(), {
       method: 'POST',
-      headers,
-      body: JSON.stringify({
-        model: MODEL,
-        stream: true,
-        think: false,
-        options: { temperature: 0.1, num_predict: 360 },
-        messages: [{ role: 'system', content: SYSTEM }, ...messages],
-      }),
+      headers: { 'content-type': 'application/json', ...p.auth() },
+      body: JSON.stringify(p.body([{ role: 'system', content: SYSTEM }, ...messages])),
       signal: AbortSignal.timeout(20_000),
     })
   } catch {
@@ -74,7 +69,7 @@ export async function POST(request) {
   }
   if (!upstream.ok || !upstream.body) return json(502, { error: `The AI service returned ${upstream.status}` })
 
-  // Ollama streams NDJSON; forward only the text.
+  // Both providers stream line-delimited events; forward only the answer text.
   const decoder = new TextDecoder()
   const encoder = new TextEncoder()
   let buf = ''
@@ -87,10 +82,8 @@ export async function POST(request) {
           const line = buf.slice(0, nl).trim()
           buf = buf.slice(nl + 1)
           if (!line) continue
-          try {
-            const msg = JSON.parse(line)
-            if (msg.message?.content) controller.enqueue(encoder.encode(msg.message.content))
-          } catch { /* skip malformed line */ }
+          const text = p.text(line)
+          if (text) controller.enqueue(encoder.encode(text))
         }
       },
     }),
@@ -98,4 +91,43 @@ export async function POST(request) {
   return new Response(stream, {
     headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
   })
+}
+
+function parse(s) { try { return JSON.parse(s) } catch { return null } }
+
+const PROVIDERS = {
+  // OpenAI Chat Completions, streamed as server-sent events: "data: {...}" … "data: [DONE]".
+  openai: {
+    url: () => `${env.OPENAI_BASE_URL || 'https://api.openai.com/v1'}/chat/completions`,
+    auth: () => (env.OPENAI_API_KEY ? { authorization: `Bearer ${env.OPENAI_API_KEY}` } : {}),
+    body: (messages) => {
+      const model = env.OPENAI_MODEL || 'gpt-5.4-mini'
+      const reasoning = /^(gpt-[5-9]|o\d)/.test(model)
+      return {
+        model,
+        stream: true,
+        messages,
+        max_completion_tokens: reasoning ? MAX_OUTPUT + 1200 : MAX_OUTPUT,
+        ...(reasoning ? { reasoning_effort: env.OPENAI_REASONING_EFFORT || 'low' } : { temperature: 0.1 }),
+      }
+    },
+    text: (line) => {
+      if (!line.startsWith('data:')) return ''
+      const msg = parse(line.slice(5).trim())
+      return msg?.choices?.[0]?.delta?.content || ''
+    },
+  },
+  // Ollama Cloud chat API, streamed as NDJSON.
+  ollama: {
+    url: () => `${env.OLLAMA_BASE_URL || 'https://ollama.com'}/api/chat`,
+    auth: () => (env.OLLAMA_API_KEY ? { authorization: `Bearer ${env.OLLAMA_API_KEY}` } : {}),
+    body: (messages) => ({
+      model: env.OLLAMA_MODEL || 'deepseek-v4.1-flash',
+      stream: true,
+      think: false,
+      options: { temperature: 0.1, num_predict: MAX_OUTPUT },
+      messages,
+    }),
+    text: (line) => parse(line)?.message?.content || '',
+  },
 }

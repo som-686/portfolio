@@ -16,7 +16,7 @@ To add or edit content, change `portfolio.js` only. A new section is a new entry
 
 ## Stack
 
-Vite · React 19 · Tailwind v4 (tokens and styles in `src/index.css`) · lucide-react · Vercel Functions · Ollama Cloud.
+Vite · React 19 · Tailwind v4 (tokens and styles in `src/index.css`) · lucide-react · Vercel Functions · OpenAI API (Ollama Cloud as fallback).
 
 Design: white dotted-paper background; Ink (`#1B2A4A`) for interaction, Terracotta (`#C5705D`) for attention; Inter Tight for display, Instrument Serif italic for accents, Inter for text; WCAG AA text contrast.
 
@@ -35,9 +35,14 @@ npm run dev
 
 | Name | Required | Default |
 |---|---|---|
-| `OLLAMA_API_KEY` | yes | none |
+| `OPENAI_API_KEY` | yes (for OpenAI) | none |
+| `OPENAI_MODEL` | no | `gpt-5.4-mini` |
+| `OPENAI_REASONING_EFFORT` | no | `low` (GPT-5 family only) |
+| `AI_PROVIDER` | no | `openai` if `OPENAI_API_KEY` is set, otherwise `ollama` |
+| `OLLAMA_API_KEY` | for the Ollama fallback | none |
 | `OLLAMA_MODEL` | no | `deepseek-v4.1-flash` |
-| `OLLAMA_BASE_URL` | no | `https://ollama.com` |
+
+To roll back to Ollama without a code change, set `AI_PROVIDER=ollama`.
 
 In Vercel: Project → Settings → Environment Variables. Never commit the key.
 
