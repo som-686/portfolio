@@ -189,13 +189,6 @@ export const categories = [
         tags: ['Next.js', 'Supabase', 'RAG', 'Slack API'],
       },
       {
-        id: 'mission-control-app',
-        title: 'Mission Control: a second-brain app built from scratch',
-        image: '/mc-kanban.png',
-        summary: 'Product strategy, UX architecture and AI integration in one product: documents and kanban under one mental model, with an AI agent that acts on tasks.',
-        tags: ['React 19', 'Supabase', 'AI'],
-      },
-      {
         id: 'pulse',
         title: 'PULSE: when AI is the interface',
         image: '/pulse-mockup.png',
