@@ -35,11 +35,11 @@ export const categories = [
         org: 'SC Consulting',
         role: 'Founder & Principal, Product + AI Advisory',
         period: '2025 – present',
-        summary: 'Cut patent filing cycle time from 4–6 months to 6 weeks and halved the legal staffing required.',
+        summary: 'Cut patent filing cycle time from 4–6 months to 6 weeks, reducing cycle time and cost by more than half.',
         points: [
           'Designed and deployed multi-agent workflows with evaluation frameworks and a human-in-the-loop orchestration harness.',
           'Integrated public and proprietary legal data sources.',
-          'Filing cycle time went from 4–6 months to 6 weeks; required legal staffing halved.',
+          'Filing cycle time went from 4–6 months to 6 weeks; cycle time and cost reduced by more than half.',
         ],
         tags: ['Agentic AI', 'Evals', 'Legal'],
       },
@@ -438,7 +438,7 @@ export const impact = [
   { id: 'planview-director', label: 'Platform owned', value: '$100M', unit: '+', context: 'ARR on Planview’s flagship PPM platform, plus $47M ARR migrated and $1.8M new ARR from APAC’s first enterprise deal.', where: 'Director of Product · Product Manager', lead: true },
   { id: 'planview-senior-pm', label: 'Customer renewal rate', value: '92', unit: '%+', before: { v: 81, t: '81%' }, after: { v: 92, t: '92%+' }, context: 'Structured engagement and enablement programmes.', where: 'Senior Product Manager · Planview' },
   { id: 'planview-uxd-manager', label: 'User activation', value: '3', unit: '×', before: { v: 20, t: '20%' }, after: { v: 60, t: '60%+' }, context: 'Redesigned onboarding flows.', where: 'UXD Manager · Planview' },
-  { id: 'agentic-legal-system', label: 'Patent filing cycle time', value: '6', unit: ' wks', before: { v: 100, t: '4–6 mo' }, after: { v: 23, t: '6 wks' }, context: 'Agentic AI system for a law firm; legal staffing halved.', where: 'Founder · SC Consulting' },
+  { id: 'agentic-legal-system', label: 'Patent filing cycle time', value: '6', unit: ' wks', before: { v: 100, t: '4–6 mo' }, after: { v: 23, t: '6 wks' }, context: 'Agentic AI system for a law firm; reduced cycle time and cost by more than half.', where: 'Founder · SC Consulting' },
 ]
 
 // Featured case study, in the frame: context → problem → approach → decision.
